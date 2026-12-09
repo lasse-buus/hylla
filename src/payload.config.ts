@@ -127,7 +127,9 @@ export default buildConfig({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       // Add the plugin's media fields even locally (no token), so migrations match production.
       alwaysInsertFields: true,
-      collections: { media: true },
+      // Serve files straight from Blob's CDN instead of streaming them through Payload's /api/media/file route,
+      // so image requests never boot a function. Media is public-read anyway.
+      collections: { media: { disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
   ],

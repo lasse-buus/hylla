@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
     ],
     // Media is served from Vercel Blob in production.
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    // Fewer variants per image = fewer transformations. Payload already pre-sizes uploads (240/640/1600 px).
+    deviceSizes: [640, 828, 1080, 1600],
+    imageSizes: [64, 128, 256, 384],
+    qualities: [75],
+    formats: ['image/webp'],
+    // Media filenames never change in place (Payload adds a suffix on re-upload), so cached results can live long.
+    minimumCacheTTL: 2678400, // 31 days
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
